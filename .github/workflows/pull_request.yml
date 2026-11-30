@@ -58,7 +58,7 @@ jobs:
     uses: gmmcal/gmmcal-reusable-workflows/.github/workflows/_lint.yml@v2
     with:
       name: Rubocop
-      ruby-version: "4.0.7"
+      ruby-version: "4.0.10"
       command: bin/rubocop
 
   reek:
@@ -66,7 +66,7 @@ jobs:
     uses: gmmcal/gmmcal-reusable-workflows/.github/workflows/_lint.yml@v2
     with:
       name: Reek
-      ruby-version: "4.0.7"
+      ruby-version: "4.0.10"
       command: bundle exec reek --config .reek.yml 1
 
   brakeman:
@@ -74,7 +74,7 @@ jobs:
     uses: gmmcal/gmmcal-reusable-workflows/.github/workflows/_lint.yml@v2
     with:
       name: Brakeman
-      ruby-version: "4.0.7"
+      ruby-version: "4.0.10"
       command: bin/brakeman
 
   bundler-audit:
@@ -82,7 +82,7 @@ jobs:
     uses: gmmcal/gmmcal-reusable-workflows/.github/workflows/_lint.yml@v2
     with:
       name: Bundler Audit
-      ruby-version: "4.0.7"
+      ruby-version: "4.0.10"
       command: bundle exec bundle-audit check --update
 
   # TESTS
@@ -90,7 +90,7 @@ jobs:
     name: Tests
     uses: gmmcal/gmmcal-reusable-workflows/.github/workflows/_tests.yml@v2
     with:
-      ruby-version: "4.0.7"
+      ruby-version: "4.0.10"
       command: bundle exec rails test
       migration-command: bundle exec rails db:migrate
       database-name: ynab_test
